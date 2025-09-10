@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Help</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #f2f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .help-container {
+      width: 100%;
+      max-width: 600px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      padding: 1.5rem 2rem;
+    }
+
+    .help-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .help-header h2 {
+      font-size: 1.6rem;
+      margin: 0;
+      color: #222;
+    }
+
+    .back-btn {
+      font-size: 0.95rem;
+      background-color: #e0e7ff;
+      color: #1e40af;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #c7d2fe;
+    }
+
+    .faq-item {
+      border-top: 1px solid #eee;
+      padding: 1rem 0;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 500;
+      color: #333;
+      transition: color 0.2s ease;
+    }
+
+    .faq-question:hover {
+      color: #2563eb;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      color: #555;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="help-container">
+    <div class="help-header">
+      <h2><i class="fas fa-circle-question" style="color:#2563eb;"></i> Help & Support</h2>
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back</button>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>How do I start a new conversation?</span>
+        <i class="fas fa-chevron-down faq-icon"></i>
+      </div>
+      <div class="faq-answer">Just type your question in the input box and press Enter. A new conversation will begin.</div>
+    </div>
+
+    <!-- <div class="faq-item">
+      <div class="faq-question">
+        <span>Can I use voice input?</span>
+        <i class="fas fa-chevron-down faq-icon"></i>
+      </div>
+      <div class="faq-answer">Yes, if your browser supports it, you can tap the microphone icon to speak your query.</div>
+    </div> -->
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Is the chatbot available 24/7?</span>
+        <i class="fas fa-chevron-down faq-icon"></i>
+      </div>
+      <div class="faq-answer">Absolutely! The assistant is always here whenever you need help or information.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>How do I change between light and dark mode?</span>
+        <i class="fas fa-chevron-down faq-icon"></i>
+      </div>
+      <div class="faq-answer">Click the sun/moon icon at the top of the page to toggle the color theme.</div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.faq-question').forEach((question) => {
+      question.addEventListener('click', () => {
+        const item = question.parentElement;
+        item.classList.toggle('active');
+      });
+    });
+
+    function goBack() {
+      // Replace with your actual navigation logic if needed
+      window.history.back();
+    }
+  </script>
+
+</body>
+</html>
